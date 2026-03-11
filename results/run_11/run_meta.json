@@ -1,0 +1,35 @@
+{
+  "timestamp_unix": 1773215679,
+  "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]",
+  "package": {
+    "rapidfuzz": true
+  },
+  "summary": {
+    "n_queries": 10,
+    "n_expected_queries": 10,
+    "n_queries_with_gold": 10,
+    "n_eval": 10,
+    "n_matched": 10,
+    "match_ok": 8,
+    "match_low_gap": 2,
+    "match_low_sim": 0,
+    "match_not_found": 0,
+    "mean_sim": 0.9544966416141643,
+    "mean_gap": 0.2666871181417948,
+    "hit_at_5_mean": 0.3,
+    "hit_at_10_mean": 0.6,
+    "mrr_at_10_mean": 0.28361111111111115,
+    "ndcg_at_10_mean": 0.17307378380298044,
+    "elapsed_sec": 66.45766258239746,
+    "args": {
+      "queries_path": "/kaggle/working/qa_queries_anchors.txt",
+      "expected_path": "/kaggle/input/datasets/nikitasadovoy/qa-expected-recs/qa_expected_recs.csv",
+      "outdir": "/kaggle/working/qa_out_run_12",
+      "topk": 10,
+      "oversample": 3000,
+      "worst": 10,
+      "min_sim": 0.62,
+      "min_gap": 0.06
+    }
+  }
+}

@@ -1,0 +1,220 @@
+================================================================================
+query: Ванпанчмен / One Punch Man
+query_key: ванпанчмен one punch man
+match_status: low_gap | sim=0.9592 | gap=0.0035
+candidates:
+  0) ext_id=401 | sim=0.9592 | Ванпанчмен 2 (One Punch Man 2nd Season: One Punch Man 2)
+  1) ext_id=2500 | sim=0.9556 | Ванпанчмен 3 (One Punch Man 3: One Punch Man 3rd Season)
+  2) ext_id=17 | sim=0.9398 | Ванпанчмен (One-Punch Man: Onepunchman)
+  3) ext_id=118 | sim=0.3886 | Ван Пис [ТВ] (One Piece [TV])
+  4) ext_id=3328 | sim=0.3759 | Изюминка (Punch Line: Punchline)
+gold_ext_ids: [39, 331, 316, 2473]
+top_recs:
+  01) ext_id=1335 | Школа-тюрьма (Prison School: Kangoku Gakuen)
+  02) ext_id=335 | Повседневная жизнь старшеклассников (Daily Lives of High School Boys: Danshi Koukousei no Nichijou)
+  03) ext_id=332 | Работящий Лорд-Демон! (The Devil is a Part-Timer!: Hataraku Maou-sama!)
+  04) ext_id=293 | Повторная жизнь (ReLIFE)
+  05) ext_id=519 | Врата: там бьются наши воины (Gate: Thus the JSDF Fought There!: Gate: Jieitai Kanochi nite, Kaku Tatakaeri)
+  06) ext_id=1273 | Фури-кури (Furi Kuri: FLCL)
+  07) ext_id=190 | 91 день (91 Days: 91Days)
+  08) ext_id=607 | Этот замечательный мир! 2 (KonoSuba: God's Blessing on This Wonderful World! 2: Kono Subarashii Sekai ni Shukufuku wo! 2)
+  09) ext_id=472 | Кошечка из Сакурасо (The Pet Girl of Sakurasou: Sakurasou no Pet na Kanojo)
+  10) ext_id=588 | Дракон-горничная Кобаяси-сан (Miss Kobayashi's Dragon Maid: Kobayashi-san Chi no Maid Dragon)
+================================================================================
+query: Берсерк / Berserk
+query_key: берсерк berserk
+match_status: low_gap | sim=0.9042 | gap=0.0366
+candidates:
+  0) ext_id=313 | sim=0.9042 | Берсерк (Berserk: Kenpuu Denki Berserk)
+  1) ext_id=7685 | sim=0.8676 | Берсерк (2016) (Berserk (2016))
+  2) ext_id=7656 | sim=0.8670 | Берсерк (2017) (Berserk (2017))
+  3) ext_id=3818 | sim=0.8439 | Ненасытный Берсерк (Berserk of Gluttony: Boushoku no Berserk)
+  4) ext_id=823 | sim=0.7844 | Берсерк: Золотой век. Фильм III: Сошествие (Berserk: The Golden Age Arc III - The Advent: Berserk: Ougon Jidaihen III - Kourin)
+gold_ext_ids: [410, 92, 5283, 1083]
+top_recs:
+  01) ext_id=91 | Стальной Алхимик [ТВ-1] (FullMetal Alchemist [TV-1]: Hagane no Renkin Jutsushi)
+  02) ext_id=2 | Стальной Алхимик: Братство [ТВ-2] (FullMetal Alchemist: Brotherhood [TV-2]: Hagane no Renkin Jutsushi)
+  03) ext_id=58 | Код Гиасс: Восставший Лелуш [ТВ-1] (Code Geass: Lelouch of the Rebellion: Code Geass: Hangyaku no Lelouch)
+  04) ext_id=21 | Код Гиасс: Восставший Лелуш [ТВ-2] (Code Geass: Lelouch of the Rebellion R2: Code Geass: Hangyaku no Lelouch R2)
+  05) ext_id=78 | Паразит: Учение о жизни (Parasyte: The Maxim: Kiseijuu: Sei no Kakuritsu)
+  06) ext_id=24 | Тетрадь Смерти (Death Note)
+  07) ext_id=255 | Атака титанов: Финал (Shingeki no Kyojin The Final Season)
+  08) ext_id=533 | Усопшие (Shiki)
+  09) ext_id=92 | Хеллсинг [OVA] (Hellsing Ultimate [OVA])
+  10) ext_id=116 | Вайолет Эвергарден (Violet Evergarden)
+================================================================================
+query: Фури-кури / FLCL
+query_key: фури кури flcl
+match_status: ok | sim=0.9251 | gap=0.0782
+candidates:
+  0) ext_id=1273 | sim=0.9251 | Фури-кури (Furi Kuri: FLCL)
+  1) ext_id=7367 | sim=0.8468 | Фури-кури 3: Альтернатива (Furi Kuri Alternative: FLCL Alternative)
+  2) ext_id=6530 | sim=0.8431 | Фури-Кури 2: Прогрессив (Furi Kuri Progressive: FLCL Progressive)
+  3) ext_id=1722 | sim=0.3070 | Ликорис Рикоил (Lycoris Recoil)
+  4) ext_id=1572 | sim=0.2981 | Уровень И (Level E)
+gold_ext_ids: [39, 1258, 1918]
+top_recs:
+  01) ext_id=24 | Тетрадь Смерти (Death Note)
+  02) ext_id=682 | Чудачество любви не помеха! (Love, Chunibyo & Other Delusions!: Chuunibyou demo Koi ga Shitai!)
+  03) ext_id=6 | Город, в котором меня нет (ERASED: Boku dake ga Inai Machi)
+  04) ext_id=144 | Эрго Прокси (Ergo Proxy)
+  05) ext_id=905 | Паприка (Paprika)
+  06) ext_id=1298 | Сказ о четырех с половиной татами (The Tatami Galaxy: Yojouhan Shinwa Taikei)
+  07) ext_id=401 | Ванпанчмен 2 (One Punch Man 2nd Season: One Punch Man 2)
+  08) ext_id=76 | Форма голоса (The Shape of Voice: Koe no Katachi)
+  09) ext_id=520 | Госпожа Кагуя: В любви как на войне (Kaguya-sama: Love Is War: Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen)
+  10) ext_id=860 | Эльфийская песнь (Elfen Lied)
+================================================================================
+query: Хеллсинг / Hellsing
+query_key: хеллсинг hellsing
+match_status: ok | sim=0.9330 | gap=0.0774
+candidates:
+  0) ext_id=92 | sim=0.9330 | Хеллсинг [OVA] (Hellsing Ultimate [OVA])
+  1) ext_id=379 | sim=0.8555 | Хеллсинг: Война с Нечистью [ТВ] (Hellsing [TV]: Hellsing)
+  2) ext_id=7352 | sim=0.3370 | Иллюзия Хатэны (Hatena Illusion)
+  3) ext_id=1737 | sim=0.3300 | Коппелион (Coppelion)
+  4) ext_id=3845 | sim=0.3186 | Симун (Simoun)
+gold_ext_ids: [1162, 680, 7656]
+top_recs:
+  01) ext_id=379 | Хеллсинг: Война с Нечистью [ТВ] (Hellsing [TV]: Hellsing)
+  02) ext_id=533 | Усопшие (Shiki)
+  03) ext_id=313 | Берсерк (Berserk: Kenpuu Denki Berserk)
+  04) ext_id=639 | Истории монстров (Bakemonogatari)
+  05) ext_id=398 | Кровь+ (Blood+: Blood Plus)
+  06) ext_id=1390 | Военная хроника маленькой девочки (фильм) (Gekijouban Youjo Senki)
+  07) ext_id=2 | Стальной Алхимик: Братство [ТВ-2] (FullMetal Alchemist: Brotherhood [TV-2]: Hagane no Renkin Jutsushi)
+  08) ext_id=559 | Евангелион (Neon Genesis Evangelion: Shinseiki Evangelion)
+  09) ext_id=255 | Атака титанов: Финал (Shingeki no Kyojin The Final Season)
+  10) ext_id=415 | Сага о Винланде (Vinland Saga)
+================================================================================
+query: Тетрадь смерти / Death Note
+query_key: тетрадь смерти death note
+match_status: ok | sim=0.9811 | gap=0.1185
+candidates:
+  0) ext_id=24 | sim=0.9811 | Тетрадь Смерти (Death Note)
+  1) ext_id=1035 | sim=0.8627 | Тетрадь Смерти: Преемники L (Death Note: R2 - L o Tsugu Mono)
+  2) ext_id=595 | sim=0.8446 | Тетрадь Смерти [Фильм]: Финальный Исход (Death Note [The Movie] - Final Conclusion: Death Note Final Conclusion)
+  3) ext_id=5689 | sim=0.5444 | Тетрадь Хинако (Hinako Note)
+  4) ext_id=6153 | sim=0.5140 | Химера - Ангел Смерти (Kimeira Angel of Death)
+gold_ext_ids: [58, 263, 49, 96, 702]
+top_recs:
+  01) ext_id=72 | Эхо террора (Terror in Resonance: Zankyou no Terror)
+  02) ext_id=222 | Ангельские ритмы! (Angel Beats!)
+  03) ext_id=80 | Твоя апрельская ложь (Your Lie in April: Shigatsu wa Kimi no Uso)
+  04) ext_id=1162 | Человек-дьявол. Плакса (Devilman: crybaby: DEVILMAN crybaby)
+  05) ext_id=257 | Шарлотта (Charlotte)
+  06) ext_id=16 | Твоё имя (Your Name.: Kimi no Na wa.)
+  07) ext_id=6 | Город, в котором меня нет (ERASED: Boku dake ga Inai Machi)
+  08) ext_id=49 | Психопаспорт (Psycho-Pass)
+  09) ext_id=78 | Паразит: Учение о жизни (Parasyte: The Maxim: Kiseijuu: Sei no Kakuritsu)
+  10) ext_id=860 | Эльфийская песнь (Elfen Lied)
+================================================================================
+query: Убийца Акаме / Akame ga Kill!
+query_key: убийца акаме akame ga kill
+match_status: ok | sim=0.9844 | gap=0.5912
+candidates:
+  0) ext_id=459 | sim=0.9844 | Убийца Акаме! (Akame ga Kill!)
+  1) ext_id=1476 | sim=0.3932 | Романтический убийца (Romantic Killer)
+  2) ext_id=2072 | sim=0.3735 | Убийца богов (Jade Dynasty: Zhu Xian)
+  3) ext_id=6805 | sim=0.3707 | Прикончи меня, детка (Kill Me Baby)
+  4) ext_id=327 | sim=0.3577 | Убить или быть убитым (Kill La Kill: Kiru ra Kiru)
+gold_ext_ids: [22, 5283, 410, 295]
+top_recs:
+  01) ext_id=1021 | Гримгал пепла и иллюзий (Grimgar of Fantasy and Ash: Hai to Gensou no Grimgar)
+  02) ext_id=1083 | Убийца гоблинов (Goblin Slayer)
+  03) ext_id=1234 | Кабанэри из стальной крепости (Kabaneri of the Iron Fortress: Koutetsujou no Kabaneri)
+  04) ext_id=1390 | Военная хроника маленькой девочки (фильм) (Gekijouban Youjo Senki)
+  05) ext_id=383 | Другая (Another)
+  06) ext_id=255 | Атака титанов: Финал (Shingeki no Kyojin The Final Season)
+  07) ext_id=72 | Эхо террора (Terror in Resonance: Zankyou no Terror)
+  08) ext_id=637 | Токийский гуль OVA (Tokyo Ghoul OVA)
+  09) ext_id=597 | Дневник будущего (The Future Diary: Mirai Nikki)
+  10) ext_id=860 | Эльфийская песнь (Elfen Lied)
+================================================================================
+query: Наруто / Naruto
+query_key: наруто naruto
+match_status: ok | sim=0.9600 | gap=0.1164
+candidates:
+  0) ext_id=148 | sim=0.9600 | Наруто (Naruto: ナルト)
+  1) ext_id=695 | sim=0.8436 | Наруто х UT [OVA-5] (Naruto x UT)
+  2) ext_id=2275 | sim=0.8331 | Путь Наруто (Road of Naruto)
+  3) ext_id=725 | sim=0.8156 | Боруто: Фильм Наруто (Boruto: Naruto the Movie)
+  4) ext_id=1934 | sim=0.7950 | Наруто [OVA-1][OVA-2] (Naruto [OVA-1][OVA-2]: Naruto Special: Akaki Yotsuba no Clover wo Sagase & Takigakure no Shitou Ore ga Eiyuu Dattebayo!)
+gold_ext_ids: [157, 691, 118]
+top_recs:
+  01) ext_id=118 | Ван Пис [ТВ] (One Piece [TV])
+  02) ext_id=36 | Охотник х Охотник (2011) (Hunter x Hunter (2011))
+  03) ext_id=510 | Невероятное приключение ДжоДжо: Несокрушимый алмаз (JoJo's Bizarre Adventure Part 4: Diamond Is Unbreakable: JoJo no Kimyou na Bouken: Diamond wa Kudakenai)
+  04) ext_id=1539 | Невероятные приключения ДжоДжо: Каменный океан (JoJo's Bizarre Adventure Part 6: Stone Ocean: JoJo no Kimyou na Bouken Part 6: Stone Ocean)
+  05) ext_id=295 | Человек-бензопила (Chainsaw Man)
+  06) ext_id=1167 | Драконий Жемчуг [ТВ-1] (Dragon Ball)
+  07) ext_id=198 | Бродяга Кэнсин (Samurai X: Rurouni Kenshin: Meiji Kenkaku Romantan)
+  08) ext_id=970 | Шаман Кинг (2021) (Shaman King (2021))
+  09) ext_id=157 | Блич (Bleach)
+  10) ext_id=452 | Башня Бога (Tower of God: Kami no Tou)
+================================================================================
+query: Эрго Прокси / Ergo Proxy
+query_key: эрго прокси ergo proxy
+match_status: ok | sim=0.9838 | gap=0.6214
+candidates:
+  0) ext_id=144 | sim=0.9838 | Эрго Прокси (Ergo Proxy)
+  1) ext_id=5752 | sim=0.3624 | Робби и Кэробби (Robby & Kerobby: ロビーとケロビー)
+  2) ext_id=74 | sim=0.3394 | Дороро (Dororo)
+  3) ext_id=2058 | sim=0.3300 | Токийские Эсперы (Tokyo ESP: 東京ESP)
+  4) ext_id=4926 | sim=0.3239 | Трансформеры: Энергон (Transformers: Energon)
+gold_ext_ids: [814, 2204, 375]
+top_recs:
+  01) ext_id=1547 | Постапокалиптические сёдзё-похождения (Girls' Last Tour: Shoujo Shuumatsu Ryokou)
+  02) ext_id=6 | Город, в котором меня нет (ERASED: Boku dake ga Inai Machi)
+  03) ext_id=2226 | Яйцо ангела (Angel's Egg: Tenshi no Tamago)
+  04) ext_id=78 | Паразит: Учение о жизни (Parasyte: The Maxim: Kiseijuu: Sei no Kakuritsu)
+  05) ext_id=35 | Смертельный парад (Death Parade)
+  06) ext_id=2204 | Технолайз (Texhnolyze)
+  07) ext_id=76 | Форма голоса (The Shape of Voice: Koe no Katachi)
+  08) ext_id=1298 | Сказ о четырех с половиной татами (The Tatami Galaxy: Yojouhan Shinwa Taikei)
+  09) ext_id=780 | Евангелион: Конец Евангелиона (Evangelion: The End of Evangelion: Shinseiki Evangelion Gekijouban: The End of Evangelion)
+  10) ext_id=24 | Тетрадь Смерти (Death Note)
+================================================================================
+query: Паприка / Paprika
+query_key: паприка paprika
+match_status: ok | sim=0.9702 | gap=0.5538
+candidates:
+  0) ext_id=905 | sim=0.9702 | Паприка (Paprika)
+  1) ext_id=6594 | sim=0.4163 | Каприкорн (Capricorn)
+  2) ext_id=2218 | sim=0.3850 | Тари Тари (Tari Tari)
+  3) ext_id=3267 | sim=0.3749 | ПриПара (PuriPara: PriPara)
+  4) ext_id=3594 | sim=0.3738 | Спригган (Spriggan)
+gold_ext_ids: [782, 3303, 814, 728]
+top_recs:
+  01) ext_id=782 | Идеальная синева (Perfect Blue)
+  02) ext_id=6 | Город, в котором меня нет (ERASED: Boku dake ga Inai Machi)
+  03) ext_id=1694 | Электромагнитная подружка (Denpateki na Kanojo)
+  04) ext_id=1273 | Фури-кури (Furi Kuri: FLCL)
+  05) ext_id=1616 | Оборотни (Jin Roh: The Wolf Brigade: Jin-Rou)
+  06) ext_id=76 | Форма голоса (The Shape of Voice: Koe no Katachi)
+  07) ext_id=190 | 91 день (91 Days: 91Days)
+  08) ext_id=1047 | Алиса в Пограничье (Alice in Borderland: Imawa no Kuni no Alice)
+  09) ext_id=233 | Врата Штейна [Фильм] (Steins;Gate: Fuka Ryouiki no Deja vu: Gekijouban Steins;Gate: Fuka Ryouiki no Deja vu)
+  10) ext_id=35 | Смертельный парад (Death Parade)
+================================================================================
+query: Твоё имя / Your Name
+query_key: твое имя your name
+match_status: ok | sim=0.9441 | gap=0.4698
+candidates:
+  0) ext_id=16 | sim=0.9441 | Твоё имя (Your Name.: Kimi no Na wa.)
+  1) ext_id=384 | sim=0.4743 | Предательство знает мое имя (Betrayal Knows My Name: Uragiri wa Boku no Namae o Shitteiru)
+  2) ext_id=4528 | sim=0.3489 | Я Теппей (My Name Is Teppei: Ore wa Teppei)
+  3) ext_id=7751 | sim=0.3457 | Тора и Микэ (Tora & Mike: Tora to Mike)
+  4) ext_id=570 | sim=0.3424 | На старт! (On Your Mark!)
+gold_ext_ids: [76, 604, 38, 645, 6]
+top_recs:
+  01) ext_id=6 | Город, в котором меня нет (ERASED: Boku dake ga Inai Machi)
+  02) ext_id=76 | Форма голоса (The Shape of Voice: Koe no Katachi)
+  03) ext_id=293 | Повторная жизнь (ReLIFE)
+  04) ext_id=222 | Ангельские ритмы! (Angel Beats!)
+  05) ext_id=24 | Тетрадь Смерти (Death Note)
+  06) ext_id=80 | Твоя апрельская ложь (Your Lie in April: Shigatsu wa Kimi no Uso)
+  07) ext_id=911 | Золотое время (Golden Time)
+  08) ext_id=1162 | Человек-дьявол. Плакса (Devilman: crybaby: DEVILMAN crybaby)
+  09) ext_id=258 | Сердцу хочется кричать (The Anthem of the Heart: Kokoro ga Sakebitagatterunda)
+  10) ext_id=257 | Шарлотта (Charlotte)
