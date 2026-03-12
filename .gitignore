@@ -179,3 +179,23 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Project-specific large artifacts
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.joblib
+
+# Local data folders
+data/raw/*
+data/interim/*
+data/processed/*
+
+# Keep folder structure if needed
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Temporary project outputs
+tmp/
+temp/

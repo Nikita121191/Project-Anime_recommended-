@@ -1,7 +1,11 @@
-# build_recommender_best.py (run_12)
+# build_recommender_best.py (run_14)
 from __future__ import annotations
-import os, re, math
+
+import os
+import re
+import math
 from typing import Any, Dict, Optional, Set, List, Tuple
+
 import numpy as np
 import pandas as pd
 from scipy.sparse import load_npz, save_npz, csr_matrix, diags
@@ -19,6 +23,7 @@ AGG_MEAN_PATH  = "/kaggle/working/agg_mean_reviews.npz"
 CNT_PATH       = "/kaggle/working/review_counts_per_ext.csv"
 
 _ROMAN = {"i","ii","iii","iv","v","vi","vii","viii","ix","x"}
+
 def _strip_roman(s: str) -> str:
     return " ".join(t for t in s.split() if t not in _ROMAN)
 
@@ -69,7 +74,7 @@ def shrink_cnt(cnt: np.ndarray, k: float = 18.0) -> np.ndarray:
     c = cnt.astype(np.float32)
     return c / (c + k)
 
-def blend_weights(a_i_eff: float, a_j_eff: float, boost: float = 1.45) -> Tuple[float, float]:
+def blend_weights(a_i_eff: float, a_j_eff: float, boost: float = 1.30) -> Tuple[float, float]:
     w_rev = float(np.sqrt(max(0.0, a_i_eff) * max(0.0, a_j_eff)))
     w_rev = float(np.clip(boost * w_rev, 0.0, 1.0))
     return w_rev, 1.0 - w_rev
@@ -105,7 +110,10 @@ def _build_idf(dim: pd.DataFrame, col: str) -> Dict[str, float]:
             df[t] = df.get(t, 0) + 1
     return {t: math.log((1 + N) / (1 + c)) + 1 for t, c in df.items()}
 
-GENERIC = {"аниме","мультфильм","комедия","драма","повседневность","приключения","романтика","экшн","школа"}
+GENERIC = {
+    "аниме","мультфильм","комедия","драма","повседневность",
+    "приключения","романтика","экшн","школа"
+}
 
 def _key_genres(genres: Set[str], idf: Dict[str, float], n: int = 2) -> Set[str]:
     cand = sorted([g for g in genres if g and (g not in GENERIC)], key=lambda g: idf.get(g, 1.0), reverse=True)
@@ -131,9 +139,20 @@ def _key_coverage(key: Set[str], b: Set[str], idf: Dict[str, float]) -> float:
     num = sum(idf.get(t, 1.0) for t in (key & b))
     return float(num / denom)
 
+def _intent_from_genres(g: Set[str]) -> str:
+    gs = {_norm(x) for x in g}
+    if gs & {"сёнэн", "сенен", "shounen", "shonen", "суперсила", "super power", "боевые искусства", "martial arts"}:
+        return "battle"
+    if gs & {"ужасы", "horror", "психологический", "psychological", "демоны", "demons", "вампиры", "vampire", "триллер", "thriller", "dark fantasy", "тёмное фэнтези"}:
+        return "dark"
+    if gs & {"безумие", "avant garde", "experimental", "sci-fi", "научная фантастика", "absurd", "пародия", "parody"}:
+        return "experimental"
+    return "other"
+
 def build_or_load_agg_mean():
     X_ext = load_npz(EXT_FEATS)
     ext_ids = pd.read_csv(EXT_IDS)["ext_id"].astype("Int64").to_numpy()
+
     if os.path.exists(AGG_MEAN_PATH) and os.path.exists(CNT_PATH):
         agg_mean = load_npz(AGG_MEAN_PATH)
         cnt = pd.read_csv(CNT_PATH)["n_reviews"].to_numpy().astype(np.float32)
@@ -152,9 +171,11 @@ def build_or_load_agg_mean():
 
     rows, cols = [], []
     for rid, eid in zip(r2e["review_id"].to_numpy(), r2e["ext_id"].to_numpy()):
-        rid_i = int(rid); eid_i = int(eid)
+        rid_i = int(rid)
+        eid_i = int(eid)
         if rid_i in rev_pos and eid_i in ext_pos:
-            rows.append(ext_pos[eid_i]); cols.append(rev_pos[rid_i])
+            rows.append(ext_pos[eid_i])
+            cols.append(rev_pos[rid_i])
 
     G = csr_matrix((np.ones(len(rows), np.float32), (rows, cols)), shape=(X_ext.shape[0], X_rev.shape[0]))
     cnt = np.asarray(G.sum(axis=1)).ravel().astype(np.float32)
@@ -164,7 +185,7 @@ def build_or_load_agg_mean():
     pd.DataFrame({"ext_id": ext_ids, "n_reviews": cnt}).to_csv(CNT_PATH, index=False)
     return X_ext, ext_ids, agg_mean, cnt
 
-def _find_anchor_genre(bundle, q: int, min_cnt: int = 25, top_scan: int = 600, min_key_cov: float = 0.55) -> int:
+def _find_anchor_genre(bundle, q: int, min_cnt: int = 25, top_scan: int = 650, min_key_cov: float = 0.55) -> int:
     dim, cnt, Z_meta, nn_meta = bundle["dim"], bundle["cnt"], bundle["Z_meta"], bundle["nn_meta"]
     idf = bundle.get("genre_idf", {})
     gsets = bundle.get("genre_sets", None)
@@ -174,6 +195,7 @@ def _find_anchor_genre(bundle, q: int, min_cnt: int = 25, top_scan: int = 600, m
     key = _key_genres(q_gen, idf, n=2)
     if not key:
         return q
+
     key_idf = sum(idf.get(g, 1.0) for g in key)
     n_take = min(int(top_scan), Z_meta.shape[0])
     _, idxs = nn_meta.kneighbors(Z_meta[q:q+1], n_neighbors=n_take)
@@ -191,24 +213,35 @@ def _find_anchor_genre(bundle, q: int, min_cnt: int = 25, top_scan: int = 600, m
         if cov < float(min_key_cov):
             continue
         cos = float(np.dot(Z_meta[q], Z_meta[j]))
-        score = 0.80 * cos + 0.15 * cov + 0.05 * math.log1p(float(cnt[j])) / 6.0
+        score = 0.82 * cos + 0.14 * cov + 0.04 * math.log1p(float(cnt[j])) / 6.0
         if score > best_score:
             best_score, best = score, j
     return int(best)
 
 def _pick_anchor_meta_popular(bundle, q: int, min_cnt_anchor: int = 60, top_scan: int = 900) -> Optional[int]:
-    cnt = bundle["cnt"]; Z_meta = bundle["Z_meta"]; nn_meta = bundle["nn_meta"]
+    cnt = bundle["cnt"]
+    Z_meta = bundle["Z_meta"]
+    nn_meta = bundle["nn_meta"]
     n_take = min(int(top_scan), Z_meta.shape[0])
     _, idxs = nn_meta.kneighbors(Z_meta[q:q+1], n_neighbors=n_take)
-    best = None; best_cos = -1e9; qv = Z_meta[q]
+    best = None
+    best_cos = -1e9
+    qv = Z_meta[q]
     for j in idxs[0]:
         j = int(j)
         if j == q or float(cnt[j]) < float(min_cnt_anchor):
             continue
         cos = float(np.dot(qv, Z_meta[j]))
         if cos > best_cos:
-            best_cos = cos; best = j
+            best_cos = cos
+            best = j
     return int(best) if best is not None else None
+
+def _compute_hubness(Z: np.ndarray, nn: NearestNeighbors, k: int = 80) -> np.ndarray:
+    k = int(max(10, min(k, Z.shape[0] - 1)))
+    dists, _ = nn.kneighbors(Z, n_neighbors=k)
+    sims = 1.0 - dists
+    return sims.mean(axis=1).astype(np.float32)
 
 def build_index(
     n_rev: int = 256,
@@ -227,18 +260,19 @@ def build_index(
     dim["ext_id"] = pd.to_numeric(dim["ext_id"], errors="coerce").astype("Int64")
     dim = dim.set_index("ext_id").loc[ext_ids].reset_index()
 
-    for c in ("Title", "title", "title_ru", "ru_title", "name_ru"):
+    for c in ("Title","title","title_ru","ru_title","name_ru"):
         if c in dim.columns:
             title_col = c
             break
     else:
-        raise ValueError("Нет колонки с названием в dim_ext.csv (ожидались Title/title/title_ru/ru_title/name_ru)")
+        raise ValueError("Нет колонки с названием в dim_ext.csv")
 
     dim["_display"] = dim[title_col].fillna("").astype(str)
     if "title_en" in dim.columns:
         en = dim["title_en"].fillna("").astype(str)
-        mask = dim["_display"].str.strip().ne("") & en.str.strip().ne("")
-        dim.loc[mask, "_display"] = dim.loc[mask, "_display"].str.strip() + " (" + en.loc[mask].str.strip() + ")"
+        m = dim["_display"].str.strip().ne("") & en.str.strip().ne("")
+        dim.loc[m, "_display"] = dim.loc[m, "_display"].str.strip() + " (" + en.loc[m].str.strip() + ")"
+
     dim["base_key"] = dim["_display"].map(base_key)
 
     if "Genres" in dim.columns:
@@ -266,6 +300,8 @@ def build_index(
     if has_rev.any():
         nn_rev = NearestNeighbors(n_neighbors=int(n_neighbors), metric="cosine", algorithm="brute").fit(Z_rev)
 
+    hub = _compute_hubness(Z_meta, nn_meta, k=80)
+
     return dict(
         ext_ids=ext_ids,
         dim=dim,
@@ -279,20 +315,21 @@ def build_index(
         nn_rev=nn_rev,
         genre_idf=idf,
         genre_sets=genre_sets,
+        hubness=hub,
     )
 
 def recommend(
     bundle: Dict[str, Any],
     ext_id_query: int,
     topk: int = 10,
-    oversample: int = 3000,
+    oversample: int = 3500,
     title_fuzzy_thr: float = 95.0,
     allow_same_franchise: bool = False,
     max_fr_in_topk: int = 2,
 
     min_candidate_reviews: int = 3,
     low_cnt_threshold: int = 5,
-    low_cnt_penalty: float = 0.60,
+    low_cnt_penalty: float = 0.62,
     max_low_cnt_in_topk: int = 2,
 
     min_reviews_for_anchor: int = 20,
@@ -300,16 +337,17 @@ def recommend(
     anchor_min_cnt_popular: int = 60,
     anchor_scan_popular: int = 900,
 
-    # run_12 tuned defaults:
-    w_genre: float = 0.23,
-    w_keycov: float = 0.15,
+    w_genre: float = 0.22,
+    w_keycov: float = 0.16,
     pop_bonus: float = 0.06,
     pop_bonus_den: float = 6.0,
+    wrev_boost: float = 1.30,
 
-    genre_soft_thr: float = 0.045,
+    genre_soft_thr: float = 0.04,
     genre_soft_floor: float = 0.50,
 
-    wrev_boost: float = 1.45,
+    hub_lambda: float = 0.08,
+    diversity_penalty: float = 0.10,
 
     verbose: bool = True,
     debug: bool = False,
@@ -323,6 +361,7 @@ def recommend(
     nn_meta, nn_rev = bundle["nn_meta"], bundle.get("nn_rev")
     idf = bundle.get("genre_idf", {})
     gsets: List[Set[str]] = bundle.get("genre_sets", [set() for _ in range(len(ext_ids))])
+    hub = bundle.get("hubness", np.zeros(len(ext_ids), np.float32))
 
     where = np.where(ext_ids == int(ext_id_query))[0]
     if not len(where):
@@ -342,6 +381,7 @@ def recommend(
     q_bk = str(dim.loc[q, "base_key"])
     q_gen = gsets[q]
     q_key = _key_genres(q_gen, idf, n=2) if (idf and q_gen) else set()
+    intent = _intent_from_genres(q_gen)
 
     q_meta, q_rev = Z_meta[anchor], Z_rev[anchor]
     a_q_eff = float(a_eff[anchor])
@@ -354,7 +394,16 @@ def recommend(
         _, ii = nn_rev.kneighbors(Z_rev[anchor:anchor+1], n_neighbors=n_take)
         cands.update(int(x) for x in ii[0])
 
-    cands.discard(q); cands.discard(anchor)
+    cands.discard(q)
+    cands.discard(anchor)
+
+    hub_v = hub.astype(np.float32)
+    h_lo, h_hi = float(np.quantile(hub_v, 0.05)), float(np.quantile(hub_v, 0.95))
+    if h_hi <= h_lo + 1e-6:
+        h_lo, h_hi = float(hub_v.min()), float(hub_v.max() + 1e-6)
+
+    def hub_norm(x: float) -> float:
+        return float(np.clip((x - h_lo) / (h_hi - h_lo), 0.0, 1.0))
 
     recs: List[Dict[str, Any]] = []
     for j in cands:
@@ -377,16 +426,59 @@ def recommend(
         base = w_rev * cos_r + w_meta * cos_m
 
         c_gen = gsets[j]
+        cgl = {_norm(x) for x in c_gen}
         gsim = _weighted_jaccard(q_gen, c_gen, idf) if (q_gen and c_gen and idf) else 0.0
         kcov = _key_coverage(q_key, c_gen, idf) if (q_key and c_gen and idf) else 0.0
         pop = math.log1p(c) / float(pop_bonus_den)
 
-        score = float(base) + float(w_genre)*float(gsim) + float(w_keycov)*float(kcov) + float(pop_bonus)*float(pop)
+        wg = w_genre
+        wk = w_keycov
+
+        if intent == "battle":
+            wg *= 1.06
+            wk *= 1.08
+        elif intent == "dark":
+            wg *= 1.08
+            wk *= 1.10
+        elif intent == "experimental":
+            wg *= 1.10
+            wk *= 1.05
+
+        score = float(base)
+        score += float(wg) * float(gsim)
+        score += float(wk) * float(kcov)
+        score += float(pop_bonus) * float(pop)
+
+        if intent == "battle":
+            bad = {"комедия","comedy","school","школа","ecchi","этти","slice of life","повседневность","romance","романтика","harem","гарем"}
+            good = {"сёнэн","сенен","shounen","shonen","боевые искусства","martial arts","суперсила","super power","демоны","demons","супергерои","superhero"}
+            if cgl & bad:
+                score *= 0.84
+            if cgl & good:
+                score *= 1.05
+
+        elif intent == "dark":
+            bad = {"комедия","comedy","school","школа","slice of life","повседневность","romance","романтика"}
+            good = {"ужасы","horror","психологический","psychological","тёмное фэнтези","dark fantasy","триллер","thriller","демоны","demons","вампиры","vampire","кровь","gore"}
+            if cgl & bad:
+                score *= 0.83
+            if cgl & good:
+                score *= 1.06
+
+        elif intent == "experimental":
+            bad = {"school","школа","romance","романтика","harem","гарем","повседневность","slice of life"}
+            good = {"experimental","avant garde","безумие","абсурд","absurd","sci-fi","научная фантастика","psychological","психологический","parody","пародия"}
+            if cgl & bad:
+                score *= 0.86
+            if cgl & good:
+                score *= 1.06
 
         if (q_gen and c_gen) and float(gsim) < float(genre_soft_thr):
             mult = float(genre_soft_floor + (1.0 - genre_soft_floor) * (float(gsim) / max(1e-9, float(genre_soft_thr))))
             mult = float(np.clip(mult, float(genre_soft_floor), 1.0))
             score *= mult
+
+        score *= (1.0 - hub_lambda * hub_norm(float(hub_v[j])))
 
         if c < float(low_cnt_threshold):
             score *= float(low_cnt_penalty)
@@ -413,18 +505,37 @@ def recommend(
     out: List[pd.Series] = []
     fr_n = 0
     low_used = 0
+    seen_bk: Dict[str, int] = {}
+
     for _, row in df.iterrows():
         if len(out) >= int(topk):
             break
+
         c_int = int(row["cnt_reviews"])
         if c_int < int(low_cnt_threshold):
             if low_used >= int(max_low_cnt_in_topk):
                 continue
             low_used += 1
+
         if bool(row["same_franchise_flag"]):
             if fr_n >= int(max_fr_in_topk):
                 continue
             fr_n += 1
+
+        rid = int(row["ext_id"])
+        try:
+            pos = int(np.where(ext_ids == rid)[0][0])
+            bk = str(dim.loc[pos, "base_key"])
+        except Exception:
+            bk = ""
+
+        if bk:
+            k = seen_bk.get(bk, 0)
+            if k >= 1:
+                row = row.copy()
+                row["score"] = float(row["score"]) * (1.0 - diversity_penalty)
+            seen_bk[bk] = k + 1
+
         out.append(row)
 
     return pd.DataFrame(out).reset_index(drop=True)
